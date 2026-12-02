@@ -11,7 +11,7 @@ API_KEY    = os.environ.get("API_KEY", "mySecretKey_12345")
 BOT_TOKEN  = os.environ.get("BOT_TOKEN", "8988458629:AAG_soF532b0l2xarRnfxwm7GGsVYzQ-rEU")
 
 # CHAT_ID একাধিক হতে পারে — comma দিয়ে আলাদা করুন
-CHAT_ID_RAW = os.environ.get("CHAT_ID", "5971752529,8967741807")
+CHAT_ID_RAW = os.environ.get("CHAT_ID", "5971752529,8967741807,9253866842")
 CHAT_IDS    = [c.strip() for c in CHAT_ID_RAW.split(",") if c.strip()]
 
 LOG_FILE   = "sms_log.json"
@@ -22,8 +22,8 @@ LOG_FILE   = "sms_log.json"
 @app.route("/version", methods=["GET"])
 def app_version():
     return jsonify({
-        "latest_version": 2,  # আপনার অ্যাপের নতুন ভার্সন কোড (আগে 1 ছিল)
-        "update_url": "https://github.com/ewalletagentsim/app/raw/refs/heads/main/NGpay.apk", # এখানে আপনার APK-র ডাইরেক্ট লিংক দিন
+        "latest_version": 3,  # আপনার অ্যাপের নতুন ভার্সন কোড (আগে 1 ছিল)
+        "update_url": "https://github.com/x10payapps-ai/app/raw/refs/heads/main/X10_PAY_1.1.apk", # এখানে আপনার APK-র ডাইরেক্ট লিংক দিন
         "force": True
     })
 
