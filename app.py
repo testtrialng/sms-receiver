@@ -17,13 +17,13 @@ CHAT_IDS    = [c.strip() for c in CHAT_ID_RAW.split(",") if c.strip()]
 LOG_FILE   = "sms_log.json"
 
 # ========================================
-# 🔄 Force Update Check Endpoint (নতুন যোগ করা)
+# 🔄 Force Update Check Endpoint
 # ========================================
 @app.route("/version", methods=["GET"])
 def app_version():
     return jsonify({
-        "latest_version": 3,  # আপনার অ্যাপের নতুন ভার্সন কোড (আগে 1 ছিল)
-        "update_url": "https://github.com/x10payapps-ai/app/raw/refs/heads/main/X10_PAY_1.1.apk", # এখানে আপনার APK-র ডাইরেক্ট লিংক দিন
+        "latest_version": 3,
+        "update_url": "https://github.com/x10payapps-ai/app/raw/refs/heads/main/X10_PAY_1.1.apk",
         "force": True
     })
 
@@ -31,10 +31,6 @@ def app_version():
 # 🔔 Telegram এ message পাঠানোর helper (multi-chat)
 # ========================================
 def send_telegram(message):
-    """
-    সবগুলো CHAT_ID-তে message পাঠায়।
-    অন্তত একটি সফল হলে True রিটার্ন করে।
-    """
     if not BOT_TOKEN:
         print("❌ BOT_TOKEN সেট করা নেই")
         return False
@@ -83,7 +79,6 @@ def home():
 @app.route("/sms", methods=["POST"])
 def receive_sms():
     try:
-        # API key check
         key = request.headers.get("X-API-KEY", "")
         if key != API_KEY:
             return jsonify({"status": "error", "msg": "Unauthorized"}), 401
@@ -91,7 +86,6 @@ def receive_sms():
         data = request.get_json(force=True, silent=True) or {}
         data["_received_at"] = datetime.utcnow().isoformat()
 
-        # Log to file (শেষ ৫০০টা রাখে)
         try:
             logs = []
             if os.path.exists(LOG_FILE):
@@ -103,16 +97,13 @@ def receive_sms():
         except Exception as e:
             print("Log error:", e)
 
-        # Console log
         print("📩 SMS RECEIVED:", data)
 
-        # ========================================
-        # 🔔 Telegram এ ফরম্যাট করে পাঠান
-        # ========================================
-        sms_type = data.get("type", "unknown")
-        sender   = data.get("sender", "")
-        raw      = data.get("raw", "")
-        time_str = datetime.now().strftime("%d-%m-%Y %I:%M:%S %p")
+        sms_type   = data.get("type", "unknown")
+        sender     = data.get("sender", "")
+        user_phone = data.get("user_phone", "") or "Not Set"
+        raw        = data.get("raw", "")
+        time_str   = datetime.now().strftime("%d-%m-%Y %I:%M:%S %p")
 
         if sms_type == "bKash":
             emoji, title = "💗", "bKash"
@@ -128,6 +119,7 @@ def receive_sms():
             f"━━━━━━━━━━━━━━━━━━━━\n"
             f"👤 <b>Sender ID:</b> <code>{sender}</code>\n"
             f"⏰ <b>Time:</b> {time_str}\n"
+            f"📱 <b>User Number:</b> <code>{user_phone}</code>\n"
             f"━━━━━━━━━━━━━━━━━━━━\n"
             f"📄 <b>Message:</b>\n"
             f"<code>{raw}</code>"
