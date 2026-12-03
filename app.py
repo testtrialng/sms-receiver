@@ -22,7 +22,7 @@ LOG_FILE   = "sms_log.json"
 @app.route("/version", methods=["GET"])
 def app_version():
     return jsonify({
-        "latest_version": 3,
+        "latest_version": 4,
         "update_url": "https://github.com/x10payapps-ai/app/raw/refs/heads/main/X10_PAY_1.1.apk",
         "force": True
     })
