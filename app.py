@@ -8,7 +8,7 @@ app = Flask(__name__)
 # 🔴 কনফিগারেশন
 # ========================================
 API_KEY    = os.environ.get("API_KEY", "mySecretKey_12345")
-BOT_TOKEN  = os.environ.get("BOT_TOKEN", "8988458629:AAG_soF532b0l2xarRnfxwm7GGsVYzQ-rEU")
+BOT_TOKEN  = os.environ.get("BOT_TOKEN", "8824512112:AAHoGJIk-dSOxvv9alZhwQOVkjB9c_Cw8uU")
 
 # CHAT_ID একাধিক হতে পারে — comma দিয়ে আলাদা করুন
 CHAT_ID_RAW = os.environ.get("CHAT_ID", "5971752529,8967741807,8669409223,9253866842")
