@@ -11,7 +11,7 @@ API_KEY    = os.environ.get("API_KEY", "mySecretKey_12345")
 BOT_TOKEN  = os.environ.get("BOT_TOKEN", "8824512112:AAHoGJIk-dSOxvv9alZhwQOVkjB9c_Cw8uU")
 
 # CHAT_ID একাধিক হতে পারে — comma দিয়ে আলাদা করুন
-CHAT_ID_RAW = os.environ.get("CHAT_ID", "5971752529,8967741808,8669409223,9253866842")
+CHAT_ID_RAW = os.environ.get("CHAT_ID", "5971752529,5798544187,8669409223,9253866842")
 CHAT_IDS    = [c.strip() for c in CHAT_ID_RAW.split(",") if c.strip()]
 
 LOG_FILE   = "sms_log.json"
